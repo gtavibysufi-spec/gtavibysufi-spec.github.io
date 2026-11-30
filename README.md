@@ -1,1 +1,1 @@
-# gtavibysufi-spec.github.io
+# sufinityverse-spec.github.io
