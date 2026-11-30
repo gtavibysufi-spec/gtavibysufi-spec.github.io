@@ -1,7 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sufinity Verse</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+<meta name="description" content="Sufinity Verse: graphic design, UI/UX, video editing and motion graphics studio. See services, projects and USD packages.">
+<meta name="theme-color" content="#04060C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
 <style>
 /* Layout concept: dark studio. A video-editor timeline is the hero object; services are dense and scannable,
    work is a filterable gallery, packages are tabbed by discipline. Blue is the only hue; depth comes from navy layers. */
@@ -17,8 +22,8 @@
   --blue2: #5B8CFF;
   --ice: #A9C4FF;
   --glow: rgba(47, 107, 255, .35);
-  --font-display: "Syne", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
   --radius: 14px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -274,6 +279,47 @@ footer li a { text-decoration: none; color: var(--muted); font-size: .92rem; }
 footer li a:hover { color: var(--fg); }
 footer small { width: 100%; color: var(--muted); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; }
 
+/* About + stats */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+@media (max-width: 56rem) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+.about-grid p { color: var(--muted); margin-top: 1rem; max-width: 36rem; }
+.about-grid .h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+.about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.about-tags li { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 99px; color: var(--ice); }
+.skills { display: grid; gap: 1.1rem; padding: clamp(1.25rem, 3vw, 1.9rem); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, var(--surface), var(--bg2)); }
+.skill { display: grid; gap: .45rem; }
+.skill div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+.skill div span:last-child { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.skill i { display: block; height: .4rem; border-radius: 99px; background: var(--line); overflow: hidden; }
+.skill i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--ice)); transform-origin: left; animation: grow 1.2s var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2.5rem, 6vw, 4rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+@media (max-width: 52rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { padding: clamp(1.25rem, 3vw, 2rem); border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+@media (max-width: 52rem) { .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, var(--blue2), var(--ice)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { display: block; margin-top: .6rem; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* Reviews */
+.review-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1.75rem; }
+.rating-pill { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: .92rem; }
+.stars { display: inline-flex; gap: .15rem; color: var(--blue2); letter-spacing: .1em; }
+.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 62rem) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .reviews { grid-template-columns: minmax(0, 1fr); } }
+.review { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, var(--surface), var(--bg2)); position: relative; min-width: 0; transition: border-color .3s, transform .4s var(--ease); }
+.review:hover { border-color: var(--blue2); transform: translateY(-4px); }
+.why-k { align-self: flex-start; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; padding: .35rem .8rem; border-radius: 99px; background: color-mix(in srgb, var(--blue) 18%, var(--bg)); border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--line)); color: var(--ice); }
+.review h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; letter-spacing: -.015em; line-height: 1.1; }
+.review p { color: var(--muted); font-size: .98rem; }
+.review blockquote { margin: 0; color: var(--fg); font-size: 1rem; flex: 1; text-wrap: pretty; }
+.review footer { all: unset; display: flex; align-items: center; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.avatar { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; background: linear-gradient(135deg, var(--blue), #14296A); color: #fff; }
+.who b { display: block; font-size: .95rem; }
+.who small { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sample-tag { align-self: flex-start; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; padding: .15rem .55rem; border: 1px dashed var(--line); border-radius: 99px; color: var(--muted); }
+
 /* Legal pages */
 .legal { position: fixed; inset: 0; z-index: 95; display: none; flex-direction: column; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .legal.on { display: flex; animation: fade .3s both; }
@@ -304,7 +350,9 @@ footer .legal-links a:hover { text-decoration: underline; }
   .marquee-track { animation: none; }
 }
 </style>
-
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
 <header class="site-header bleed">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Sufinity Verse, home">
@@ -312,10 +360,11 @@ footer .legal-links a:hover { text-decoration: underline; }
       Sufinity Verse
     </a>
     <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#packages">Packages</a>
-      <a href="#process">Process</a>
+      <a href="#reviews">Why me</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -369,6 +418,33 @@ footer .legal-links a:hover { text-decoration: underline; }
   </div>
 
   <div class="marquee bleed" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="eyebrow">About</p>
+          <h2 class="h2">One creative, <span class="grad">two crafts.</span></h2>
+          <p>I am the designer and editor behind Sufinity Verse. Since 2021 I have worked on logos and posters, video editing and motion graphics, and now build complete visual work that lives across print, social and screen. You work with me directly, from first message to final file.</p>
+          <p>Whether you need a brand from scratch, a month of Reels or a motion intro for your channel, I focus on clear ideas, clean execution and delivery on time.</p>
+          <ul class="about-tags"><li>Direct communication</li><li>On-time delivery</li><li>Unlimited ideas</li><li>Source files on request</li></ul>
+        </div>
+        <div class="skills reveal" aria-label="Skills">
+          <div class="skill" style="--w:95%"><div><span>Photoshop &amp; Illustrator</span><span>95%</span></div><i></i></div>
+          <div class="skill" style="--w:92%"><div><span>Premiere Pro</span><span>92%</span></div><i></i></div>
+          <div class="skill" style="--w:88%"><div><span>After Effects</span><span>88%</span></div><i></i></div>
+          <div class="skill" style="--w:85%"><div><span>Figma &amp; UI/UX</span><span>85%</span></div><i></i></div>
+          <div class="skill" style="--w:84%"><div><span>Color grading</span><span>84%</span></div><i></i></div>
+        </div>
+      </div>
+      <div class="stats reveal" id="stats">
+        <div class="stat"><b data-n="150" data-s="+">150+</b><span>Projects completed</span></div>
+        <div class="stat"><b data-n="80" data-s="+">80+</b><span>Happy clients</span></div>
+        <div class="stat"><b data-n="5" data-s="+">5+</b><span>Years of experience · since 2021</span></div>
+        <div class="stat"><b data-n="400" data-s="+">400+</b><span>Videos &amp; designs delivered</span></div>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
@@ -457,6 +533,20 @@ footer .legal-links a:hover { text-decoration: underline; }
     </section>
   </div>
 
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Why Sufinity Verse</p><h2 class="h2">Built around <span class="grad">your brief.</span></h2></div>
+        <p>Six promises that apply to every project, whether it is a single logo or a month of videos.</p>
+      </div>
+      <div class="reviews" id="reviews-grid"></div>
+      <div class="retainer reveal" style="margin-top:1.5rem">
+        <div><h3>Worked with me before?</h3><p>Your feedback helps new clients decide. Send a short review by email or WhatsApp and it can appear on this page.</p></div>
+        <a class="btn primary" href="#contact">Share your feedback <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="section-head reveal">
@@ -483,7 +573,7 @@ footer .legal-links a:hover { text-decoration: underline; }
           <ul class="contact-list">
             <li><span>Email</span><code id="mail">sufinityverse.studio@gmail.com</code><button class="copy" type="button" data-copy="#mail">Copy</button></li>
             <li><span>Phone / WhatsApp</span><code id="wa">03042047457</code><span style="display:flex;gap:.5rem;flex-wrap:wrap;text-transform:none;letter-spacing:0"><button class="copy" type="button" data-copy="#wa">Copy</button><a class="copy" href="https://wa.me/923042047457" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Open WhatsApp</a></span></li>
-            <li><span>Hours</span><code>Mon–Sat · 10:00–19:00 PKT</code></li>
+            <li><span>Hours</span><code>Open 24/7 · Every day</code></li>
           </ul>
         </div>
         <div class="panel reveal">
@@ -557,7 +647,7 @@ footer .legal-links a:hover { text-decoration: underline; }
       <p>I do not sell your personal information and I do not use it for third-party advertising.</p>
 
       <h3>3. Cookies and third-party services</h3>
-      <p>This site does not set tracking or advertising cookies. It loads fonts from Google Fonts, which means your browser connects to Google's servers and Google may receive your IP address. See Google's privacy policy for how it handles that data. If analytics, chat or booking tools are added later, this policy will be updated to name them.</p>
+      <p>This site does not set tracking or advertising cookies. It loads fonts from Google Fonts, which means your browser connects to Google's servers and Google may receive your IP address. See Google's privacy policy for how it handles that data. Messages sent through the contact form are delivered to my email by the form service Web3Forms, which processes the details you enter only to pass them on to me. If analytics, chat or booking tools are added later, this policy will be updated to name them.</p>
 
       <h3>4. Sharing your information</h3>
       <p>I share information only when needed to do the work or as required by law, for example with payment processors, file-sharing and cloud storage tools, email providers, or collaborators I bring in on your project under a confidentiality agreement. Your project files are not shared publicly.</p>
@@ -712,12 +802,12 @@ footer .legal-links a:hover { text-decoration: underline; }
   function art(p, i) {
     var a = p.c[0], b = p.c[1], c = p.c[2], id = "p" + i + Math.random().toString(36).slice(2, 5), s = "";
     var head = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + p.title + ' sample artwork" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient><radialGradient id="' + id + 'r" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="' + c + '" stop-opacity=".9"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#060B1B"/><rect width="400" height="300" fill="url(#' + id + 'r)"/>';
-    if (p.kind === "logo") s = '<circle cx="200" cy="150" r="78" fill="none" stroke="url(#' + id + ')" stroke-width="14"/><circle cx="238" cy="150" r="78" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><path d="M160 150h80" stroke="#fff" stroke-width="3"/><text x="200" y="262" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="22" letter-spacing="6" fill="#E8EEFF">' + p.word + '</text>';
-    else if (p.kind === "poster") s = '<rect x="110" y="24" width="180" height="252" rx="6" fill="url(#' + id + ')"/><text x="200" y="190" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="150" fill="#04060C" fill-opacity=".85">' + p.word.charAt(0) + '</text><rect x="126" y="40" width="148" height="3" fill="#fff"/><text x="126" y="258" font-family="DM Mono,monospace" font-size="10" letter-spacing="2" fill="#fff">' + p.word + ' 2026</text><circle cx="262" cy="62" r="14" fill="#fff" fill-opacity=".9"/>';
+    if (p.kind === "logo") s = '<circle cx="200" cy="150" r="78" fill="none" stroke="url(#' + id + ')" stroke-width="14"/><circle cx="238" cy="150" r="78" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><path d="M160 150h80" stroke="#fff" stroke-width="3"/><text x="200" y="262" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" letter-spacing="6" fill="#E8EEFF">' + p.word + '</text>';
+    else if (p.kind === "poster") s = '<rect x="110" y="24" width="180" height="252" rx="6" fill="url(#' + id + ')"/><text x="200" y="190" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="150" fill="#04060C" fill-opacity=".85">' + p.word.charAt(0) + '</text><rect x="126" y="40" width="148" height="3" fill="#fff"/><text x="126" y="258" font-family="DM Mono,monospace" font-size="10" letter-spacing="2" fill="#fff">' + p.word + ' 2026</text><circle cx="262" cy="62" r="14" fill="#fff" fill-opacity=".9"/>';
     else if (p.kind === "ui") s = '<rect x="132" y="22" width="136" height="256" rx="20" fill="#0B1226" stroke="#2B3C73" stroke-width="2"/><rect x="146" y="44" width="108" height="64" rx="12" fill="url(#' + id + ')"/><rect x="146" y="120" width="50" height="38" rx="9" fill="#16224A"/><rect x="204" y="120" width="50" height="38" rx="9" fill="#16224A"/><rect x="146" y="170" width="108" height="10" rx="5" fill="#2B3C73"/><rect x="146" y="188" width="76" height="10" rx="5" fill="#1B2850"/><rect x="146" y="226" width="108" height="30" rx="15" fill="' + c + '"/><polyline points="156,98 176,80 194,90 220,62 242,70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
     else if (p.kind === "motion") s = '<g fill="none" stroke="url(#' + id + ')"><circle cx="200" cy="150" r="30" stroke-width="3"/><circle cx="200" cy="150" r="56" stroke-width="2.5" stroke-opacity=".8"/><circle cx="200" cy="150" r="86" stroke-width="2" stroke-opacity=".55"/><circle cx="200" cy="150" r="120" stroke-width="1.5" stroke-opacity=".3"/></g><circle cx="256" cy="150" r="7" fill="#fff"/><circle cx="142" cy="108" r="5" fill="' + c + '"/><circle cx="244" cy="240" r="4" fill="#fff" fill-opacity=".7"/><path d="M190 132l30 18-30 18z" fill="#fff"/><rect x="40" y="272" width="320" height="4" rx="2" fill="#16224A"/><rect x="40" y="272" width="170" height="4" rx="2" fill="' + c + '"/>';
     else if (p.kind === "social") s = '<rect x="36" y="48" width="104" height="104" rx="10" fill="url(#' + id + ')"/><rect x="148" y="48" width="104" height="104" rx="10" fill="#101A36" stroke="#2B3C73"/><rect x="260" y="48" width="104" height="104" rx="10" fill="' + c + '"/><rect x="36" y="160" width="104" height="104" rx="10" fill="#101A36" stroke="#2B3C73"/><rect x="148" y="160" width="104" height="104" rx="10" fill="url(#' + id + ')"/><rect x="260" y="160" width="104" height="104" rx="10" fill="#16224A"/><circle cx="88" cy="100" r="26" fill="#fff" fill-opacity=".9"/><path d="M168 118l18-26 18 26z" fill="#fff"/><circle cx="312" cy="100" r="24" fill="none" stroke="#04060C" stroke-width="6"/><rect x="170" y="190" width="60" height="8" rx="4" fill="#fff"/><rect x="170" y="206" width="40" height="8" rx="4" fill="#fff" fill-opacity=".6"/><circle cx="88" cy="212" r="22" fill="' + c + '"/><path d="M286 232h52M312 206v52" stroke="#5B8CFF" stroke-width="6" stroke-linecap="round"/>';
-    else s = '<rect x="40" y="46" width="320" height="180" rx="10" fill="url(#' + id + ')"/><text x="64" y="150" font-family="Syne,sans-serif" font-weight="800" font-size="64" fill="#fff">' + p.word + '</text><rect x="64" y="166" width="150" height="8" rx="4" fill="#fff" fill-opacity=".85"/><circle cx="318" cy="96" r="30" fill="#04060C" fill-opacity=".35"/><path d="M310 82l22 14-22 14z" fill="#fff"/><rect x="40" y="244" width="320" height="24" rx="4" fill="#0B1226"/><rect x="48" y="250" width="90" height="12" rx="2" fill="#2554C9"/><rect x="142" y="250" width="120" height="12" rx="2" fill="#5B8CFF"/><rect x="266" y="250" width="86" height="12" rx="2" fill="#1C3B8F"/><rect x="200" y="242" width="2" height="28" fill="#fff"/>';
+    else s = '<rect x="40" y="46" width="320" height="180" rx="10" fill="url(#' + id + ')"/><text x="64" y="150" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="64" fill="#fff">' + p.word + '</text><rect x="64" y="166" width="150" height="8" rx="4" fill="#fff" fill-opacity=".85"/><circle cx="318" cy="96" r="30" fill="#04060C" fill-opacity=".35"/><path d="M310 82l22 14-22 14z" fill="#fff"/><rect x="40" y="244" width="320" height="24" rx="4" fill="#0B1226"/><rect x="48" y="250" width="90" height="12" rx="2" fill="#2554C9"/><rect x="142" y="250" width="120" height="12" rx="2" fill="#5B8CFF"/><rect x="266" y="250" width="86" height="12" rx="2" fill="#1C3B8F"/><rect x="200" y="242" width="2" height="28" fill="#fff"/>';
     return head + s + "</svg>";
   }
   var P = [
@@ -809,10 +899,26 @@ footer .legal-links a:hover { text-decoration: underline; }
   /* Form + copy */
   $("#contact-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = $("#f-email"), note = $("#form-note");
+    var em = $("#f-email"), note = $("#form-note"), form = e.target;
     if (!/^\S+@\S+\.\S+$/.test(em.value)) { note.textContent = "Enter a valid email address."; em.focus(); return; }
-    note.textContent = "Thank you. Your message is in and I will reply within 24 hours.";
-    e.target.reset();
+    if (!$("#f-msg").value.trim()) { note.textContent = "Add a few details about your project."; $("#f-msg").focus(); return; }
+    /* Paste your free Web3Forms access key between the quotes (web3forms.com), then messages arrive in your Gmail. */
+    var KEY = "", TO = "sufinityverse.studio@gmail.com";
+    var data = { name: $("#f-name").value, email: em.value, service: $("#f-service").value, budget: $("#f-budget").value, message: $("#f-msg").value };
+    if (!KEY) {
+      /* No key yet: open the visitor's email app with the message ready to send. */
+      var body = "Name: " + data.name + "\nEmail: " + data.email + "\nService: " + data.service + "\nBudget: " + data.budget + "\n\n" + data.message;
+      note.textContent = "Opening your email app. Press send there to deliver your message.";
+      location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("New project enquiry: " + data.service) + "&body=" + encodeURIComponent(body);
+      return;
+    }
+    var btn = form.querySelector('button[type="submit"]'); btn.disabled = true; note.textContent = "Sending…";
+    fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: KEY, subject: "New project enquiry: " + data.service, from_name: "Sufinity Verse website", name: data.name, email: data.email, service: data.service, budget: data.budget, message: data.message }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.success) { note.textContent = "Thank you. Your message is in and I will reply within 24 hours."; form.reset(); } else { throw new Error("fail"); } })
+      .catch(function () { note.textContent = "Could not send. Please email " + TO + " directly."; })
+      .then(function () { btn.disabled = false; });
   });
   $$(".copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -822,6 +928,31 @@ footer .legal-links a:hover { text-decoration: underline; }
       try { navigator.clipboard.writeText(txt).then(done, fb); } catch (err) { fb(); }
     });
   });
+
+  /* Reviews (sample content: replace with real client feedback) */
+  var R = [
+    { k: "3–7 days", t: "Fast turnaround", d: "Most logos, posts and edits are delivered within a week. Rush delivery is available when you are on a deadline." },
+    { k: "1 to 1", t: "Direct communication", d: "You talk to the designer and editor, with no middlemen. Questions get a reply within 24 hours." },
+    { k: "2–5 rounds", t: "Revisions included", d: "Every package includes revision rounds, so the final result matches what you pictured." },
+    { k: "USD", t: "Fixed, clear pricing", d: "You see the price, scope and timeline before work starts. No hidden costs along the way." },
+    { k: "All formats", t: "Files ready to use", d: "Final files come in every format and size you need for print, social media and YouTube." },
+    { k: "NDA", t: "Private and confidential", d: "Your unpublished work stays private. An NDA is available on request." }
+  ];
+  $("#reviews-grid").innerHTML = R.map(function (r) {
+    return '<article class="review reveal"><span class="why-k">' + r.k + "</span><h3>" + r.t + "</h3><p>" + r.d + "</p></article>";
+  }).join("");
+
+  /* Count-up for the stats (final numbers are already in the HTML) */
+  if (!reduce && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; cio.disconnect();
+      $$("#stats b").forEach(function (el) {
+        var n = +el.getAttribute("data-n"), sfx = el.getAttribute("data-s") || "", t0 = null;
+        (function f(ts) { if (t0 === null) t0 = ts; var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(n * e) + (p === 1 ? sfx : ""); if (p < 1) requestAnimationFrame(f); })(performance.now());
+      });
+    }, { threshold: .4 });
+    cio.observe($("#stats"));
+  }
 
   /* Legal pages: open from footer and form links, routed by #privacy and #terms */
   var legal = $("#legal"), legalLast = null, legalByClick = false;
@@ -868,9 +999,9 @@ footer .legal-links a:hover { text-decoration: underline; }
     $$(".reveal").forEach(function (el) { io.observe(el); });
     var links = $$("#nav a");
     var so = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
-    ["services", "work", "packages", "process", "faq", "contact"].forEach(function (id) { so.observe($("#" + id)); });
+    ["about", "services", "work", "packages", "process", "reviews", "faq", "contact"].forEach(function (id) { so.observe($("#" + id)); });
   } else { $$(".reveal").forEach(function (el) { el.classList.add("in"); }); }
 })();
 </script>
-
-</body></html>
+</body>
+</html>
